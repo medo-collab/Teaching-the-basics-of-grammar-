@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار النحو التفاعلي — الصف الثاني بكالوريا (50 سؤالًا)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pills-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .pills-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .dark .pills-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F6F8F7] text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Header -->
+  <header class="bg-[#064E3B] dark:bg-slate-900 dark:border-b dark:border-slate-800 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0 font-extrabold text-amber-300 text-lg">
+          ض
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-extrabold leading-tight truncate">النحو العربي — الصف الثاني بكالوريا</h1>
+          <p class="text-xs text-emerald-100/90 dark:text-slate-400 truncate">اختبار تفاعلي شامل من 50 سؤالًا مقسمة على أقسام النحو</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="headerBestScore" class="hidden md:flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg text-xs font-semibold">
+          <span class="text-amber-300">أعلى درجة:</span>
+          <span id="bestScoreText">—</span>
+        </div>
+
+        <!-- Athkar Modal Trigger -->
+        <button type="button" id="openAthkarBtn" class="flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/40 text-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors" title="أذكار المذاكرة والتسبيح">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <span>الأذكار</span>
+        </button>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button type="button" id="themeToggleBtn" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors" aria-label="تبديل الوضع الليلي والنهاري">
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span id="themeLabel" class="hidden sm:inline">ليلي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-5">
+
+    <!-- Quick Athkar Banner (Visible on Setup) -->
+    <div id="athkarQuickBar" class="bg-gradient-to-l from-emerald-900 to-[#064E3B] dark:from-slate-900 dark:to-emerald-950 text-white rounded-2xl p-4 sm:p-5 shadow-sm border border-emerald-700/40 dark:border-emerald-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1 flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">ذكر ودعاء قبل المذاكرة</span>
+          <span id="bannerDhikrCategory" class="text-xs text-emerald-200 font-semibold"></span>
+        </div>
+        <p id="bannerDhikrText" class="text-sm sm:text-base font-bold leading-relaxed text-white"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" id="bannerTasbihBtn" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm transition-colors flex items-center gap-1.5">
+          <span>تسبيح</span>
+          <span id="bannerCounterBadge" class="px-2 py-0.5 rounded-md bg-slate-950/20 text-slate-950 font-extrabold">0</span>
+        </button>
+        <button type="button" id="bannerNextDhikrBtn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-colors">
+          ذكر آخر
+        </button>
+        <button type="button" id="bannerTestToastBtn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-xs transition-colors">
+          إشعار الآن
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="setupScreen" class="fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-emerald-100 dark:border-slate-800 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 mb-2">منهج اللغة العربية • تانية بكالوريا</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">إعداد اختبار النحو التفاعلي</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">اختر القسم النحوي أو الاختبار الشامل (50 سؤالًا) وابدأ التدريب فورًا.</p>
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-xl px-4 py-3 text-center shrink-0">
+            <div class="text-2xl font-extrabold text-[#064E3B] dark:text-emerald-300">50</div>
+            <div class="text-xs text-emerald-800 dark:text-emerald-400 font-bold">سؤالًا نحويًا</div>
+          </div>
+        </div>
+
+        <!-- Topic Selection -->
+        <div class="mt-6">
+          <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-3">1. اختر القسم النحوي:</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="topicOptions">
+            <button type="button" data-topic="all" class="topic-card sm:col-span-2 text-right p-4 rounded-xl border-2 border-[#064E3B] bg-emerald-50/70 dark:border-emerald-500 dark:bg-emerald-950/50 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 dark:text-white">اختبار شامل على جميع أقسام النحو</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#064E3B] dark:bg-emerald-600 text-white">50 سؤالًا</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">يجمع الأقسام الخمسة: الأسماء الخمسة، النعت والبدل، العطف والتوكيد، إعراب المضارع، وبناء الأفعال والمصادر</p>
+            </button>
+
+            <button type="button" data-topic="1" class="topic-card text-right p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-emerald-400 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 dark:text-white">القسم الأول: الأسماء الخمسة</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">10 أسئلة</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">الشروط، العلامات الفرعية، وإعراب «ذو» و«فو»</p>
+            </button>
+
+            <button type="button" data-topic="2" class="topic-card text-right p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-emerald-400 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 dark:text-white">القسم الثاني: النعت والبدل</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">10 أسئلة</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">النعت بأنواعه، والبدل المطابق والبعض والاشتمال</p>
+            </button>
+
+            <button type="button" data-topic="3" class="topic-card text-right p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-emerald-400 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 dark:text-white">القسم الثالث: العطف والتوكيد</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">10 أسئلة</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">معاني حروف العطف، التوكيد اللفظي والمعنوي، وكلا وكلتا</p>
+            </button>
+
+            <button type="button" data-topic="4" class="topic-card text-right p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-emerald-400 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 dark:text-white">القسم الرابع: إعراب المضارع وتوكيده</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">10 أسئلة</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">النصب، الجزم في أسلوب الشرط وجواب الطلب، وحكم النون</p>
+            </button>
+
+            <button type="button" data-topic="5" class="topic-card sm:col-span-2 text-right p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-emerald-400 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 dark:text-white">القسم الخامس: بناء الأفعال والمصادر</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">10 أسئلة</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">بناء الماضي والأمر، المصادر الصريحة والمؤولة والميمية والصناعية</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode & Question Count -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+          <div>
+            <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-3">2. نمط الاختبار:</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" data-mode="practice" class="mode-btn p-3.5 rounded-xl border-2 border-[#064E3B] bg-emerald-50/70 dark:border-emerald-500 dark:bg-emerald-950/50 text-right transition-all">
+                <div class="font-bold text-sm text-slate-900 dark:text-white">وضع التدريب</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">تصحيح وبيان القاعدة فور كل سؤال</div>
+              </button>
+              <button type="button" data-mode="exam" class="mode-btn p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-emerald-400 text-right transition-all">
+                <div class="font-bold text-sm text-slate-900 dark:text-white">محاكاة الامتحان</div>
+                <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">تصحيح شامل في نهاية الاختبار</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">3. عدد الأسئلة:</label>
+              <div class="flex flex-wrap gap-2" id="countOptions">
+                <button type="button" data-count="10" class="count-btn px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-300 hover:border-emerald-400">10</button>
+                <button type="button" data-count="20" class="count-btn px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-300 hover:border-emerald-400">20</button>
+                <button type="button" data-count="30" class="count-btn px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-300 hover:border-emerald-400">30</button>
+                <button type="button" data-count="50" class="count-btn px-4 py-2 rounded-lg border-2 border-[#064E3B] dark:border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/60 text-sm font-bold text-[#064E3B] dark:text-emerald-300">50 (الكل)</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div>
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-200">المؤقت الزمني</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">90 ثانية لكل سؤال</div>
+              </div>
+              <button type="button" id="timerToggle" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 items-center rounded-full bg-[#064E3B] dark:bg-emerald-600 transition-colors">
+                <span id="timerToggleKnob" class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform -translate-x-6"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex justify-end">
+          <button type="button" id="startExamBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-base shadow-sm transition-all flex items-center justify-center gap-2">
+            <span>ابدأ الاختبار الآن</span>
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: EXAM -->
+    <section id="examScreen" class="hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="examTopicBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"></span>
+            <span id="examModeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-[#064E3B] dark:bg-emerald-900/50 dark:text-emerald-300"></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="timerBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-sm">
+              <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="timerDisplay">00:00</span>
+            </div>
+            <button type="button" id="finishEarlyBtn" class="px-3.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold text-xs sm:text-sm border border-rose-200 dark:border-rose-800 transition-colors">
+              إنهاء وتسليم
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <div class="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
+            <span id="progressText">سؤال 1 من 50</span>
+            <span id="answeredCountText">تمت الإجابة: 0 / 50</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-[#064E3B] dark:bg-emerald-500 rounded-full transition-all duration-300" style="width: 2%;"></div>
+          </div>
+        </div>
+
+        <div id="questionPills" class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-1.5 overflow-x-auto pills-scroll pb-1"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <span id="lessonTag" class="inline-block px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold"></span>
+          <button type="button" id="flagBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-300 transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+            </svg>
+            <span id="flagBtnText">تعليم للمراجعة</span>
+          </button>
+        </div>
+
+        <h3 id="questionText" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed mb-6"></h3>
+
+        <div id="optionsContainer" class="space-y-3"></div>
+
+        <div id="practiceFeedback" class="hidden mt-5 p-4 rounded-xl border fade-in">
+          <div id="feedbackTitle" class="font-extrabold text-sm mb-1"></div>
+          <p id="feedbackExplanation" class="text-sm leading-relaxed"></p>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+          <button type="button" id="prevBtn" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            السابق
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="nextBtn" class="px-6 py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#053d2e] dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white font-bold text-sm transition-colors">
+              التالي
+            </button>
+            <button type="button" id="submitExamBtn" class="hidden px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm transition-colors">
+              عرض النتيجة النهائية
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS -->
+    <section id="resultsScreen" class="hidden fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-emerald-200 dark:border-slate-800 p-6 sm:p-8 text-center">
+        <span id="gradeBadge" class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3"></span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">نتيجة اختبار النحو</h2>
+        <div class="mt-4 flex items-center justify-center gap-2">
+          <span id="finalPercent" class="text-5xl font-extrabold text-[#064E3B] dark:text-emerald-400">0%</span>
+        </div>
+        <p id="scoreSubtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-2"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+          <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">0</div>
+            <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">إجابة صحيحة</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+            <div id="resWrong" class="text-2xl font-extrabold text-rose-700 dark:text-rose-400">0</div>
+            <div class="text-xs font-bold text-rose-800 dark:text-rose-300 mt-0.5">إجابة خاطئة</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div id="resSkipped" class="text-2xl font-extrabold text-slate-700 dark:text-slate-300">0</div>
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-400 mt-0.5">بدون إجابة</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+            <div id="resTime" class="text-2xl font-extrabold text-amber-700 dark:text-amber-400">00:00</div>
+            <div class="text-xs font-bold text-amber-800 dark:text-amber-300 mt-0.5">الوقت المستغرق</div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" id="retryWrongBtn" class="hidden px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition-colors">
+            تدريب على الأخطاء فقط
+          </button>
+          <button type="button" id="retrySameBtn" class="px-5 py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#053d2e] dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white font-bold text-sm transition-colors">
+            إعادة الاختبار
+          </button>
+          <button type="button" id="backToSetupBtn" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition-colors">
+            اختبار جديد
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4">تحليل الأداء حسب أقسام النحو</h3>
+        <div id="topicBreakdown" class="space-y-4"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">مراجعة الأسئلة والقواعد النحوية</h3>
+          <div class="flex flex-wrap gap-2" id="reviewFilters">
+            <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#064E3B] text-white">الكل</button>
+            <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">الأخطاء فقط</button>
+            <button type="button" data-filter="flagged" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">المُعلّمة للمراجعة</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700 fade-in">
+      <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">تأكيد تسليم الاختبار</h3>
+      <p id="confirmModalText" class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm">
+          متابعة الحل
+        </button>
+        <button type="button" id="confirmFinishBtn" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
+          تسليم الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Athkar Toast Notification (Top-Center with Progress Bar) -->
+  <div id="athkarToast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40 bg-white dark:bg-slate-900 border-2 border-emerald-500/80 dark:border-emerald-500 rounded-2xl shadow-2xl overflow-hidden fade-in">
+    <div class="p-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+          <span id="toastCatBadge" class="text-xs font-extrabold text-[#064E3B] dark:text-emerald-400">إشعار ذكر</span>
+        </div>
+        <button type="button" id="closeToastBtn" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm font-extrabold px-1.5" aria-label="إغلاق الإشعار">✕</button>
+      </div>
+      <p id="toastDhikrText" class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-relaxed mt-2"></p>
+      <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+        <button type="button" id="toastTasbihBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-colors flex items-center gap-1.5">
+          <span>تسبيح +1</span>
+          <span id="toastCounterBadge" class="px-1.5 py-0.5 rounded bg-slate-950/15 font-extrabold">0</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="toastNextBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">التالي</button>
+          <button type="button" id="toastOpenListBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-[#064E3B] dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100">قائمة الأذكار</button>
+        </div>
+      </div>
+    </div>
+    <!-- Countdown Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800">
+      <div id="toastProgressBar" class="h-full bg-amber-500 dark:bg-amber-400" style="width: 100%;"></div>
+    </div>
+  </div>
+
+  <!-- Athkar List & Tasbih Modal -->
+  <div id="athkarModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col p-5 sm:p-6 shadow-xl border border-emerald-200 dark:border-slate-700 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#064E3B] dark:text-emerald-400">قائمة الأذكار وإشعارات المذاكرة</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">تصفح الأذكار كاملةً أو فعّل الإشعارات التلقائية أثناء الحل</p>
+        </div>
+        <button type="button" id="closeAthkarBtn" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">
+          إغلاق
+        </button>
+      </div>
+
+      <!-- Notification Control Bar -->
+      <div class="mt-3 p-3 rounded-xl bg-amber-50/70 dark:bg-slate-800/80 border border-amber-200/80 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">إشعارات الأذكار التلقائية (كل 45 ثانية):</span>
+          <button type="button" id="toastEnabledToggle" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#064E3B] text-white">مفعّلة</button>
+        </div>
+        <button type="button" id="modalTriggerToastBtn" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition-colors">
+          عرض إشعار الآن
+        </button>
+      </div>
+
+      <!-- View Switcher: قائمة الأذكار vs المسبحة -->
+      <div class="flex items-center gap-2 mt-3 shrink-0">
+        <button type="button" id="viewListBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#064E3B] text-white">قائمة الأذكار الكاملة</button>
+        <button type="button" id="viewTasbihBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">المسبحة التفاعلية</button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap gap-2 mt-3 shrink-0" id="athkarTabs">
+        <button type="button" data-cat="all" class="athkar-tab px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-[#064E3B] dark:text-emerald-300">الكل</button>
+        <button type="button" data-cat="study" class="athkar-tab px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">أدعية المذاكرة</button>
+        <button type="button" data-cat="tasbih" class="athkar-tab px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">تسبيح واستغفار</button>
+        <button type="button" data-cat="morning" class="athkar-tab px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">أذكار اليوم</button>
+      </div>
+
+      <!-- Full Athkar List Container -->
+      <div id="athkarListView" class="mt-4 overflow-y-auto space-y-2.5 pr-1 flex-1"></div>
+
+      <!-- Interactive Tasbih Focus Container -->
+      <div id="athkarTasbihView" class="hidden mt-4 bg-emerald-50/70 dark:bg-slate-800/80 border border-emerald-200 dark:border-slate-700 rounded-2xl p-5 text-center space-y-4">
+        <p id="modalDhikrText" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-relaxed"></p>
+        <p id="modalDhikrVirtue" class="text-xs text-emerald-800 dark:text-emerald-300 font-semibold"></p>
+
+        <div class="pt-2 flex flex-col items-center gap-3">
+          <button type="button" id="modalTasbihTapBtn" class="w-28 h-28 rounded-full bg-[#064E3B] hover:bg-[#053d2e] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white shadow-md active:scale-95 transition-transform flex flex-col items-center justify-center">
+            <span id="modalCounterValue" class="text-3xl font-extrabold">0</span>
+            <span class="text-[11px] text-emerald-100 font-bold mt-0.5">اضغط للذكر</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="modalPrevDhikrBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700">السابق</button>
+            <button type="button" id="modalResetCounterBtn" class="px-3 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold hover:bg-amber-200">تصفير العداد</button>
+            <button type="button" id="modalNextDhikrBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700">التالي</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ATHKAR DATA
+    // =========================================================================
+    const ATHKAR_LIST = [
+      { cat: 'study', catLabel: 'دعاء قبل المذاكرة', text: 'اللهم إني أسألك فهم النبيين وحفظ المرسلين والملائكة المقربين، اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك.', virtue: 'دعاء معين على الفهم والتركيز بإذن الله' },
+      { cat: 'study', catLabel: 'دعاء التيسير', text: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي.', virtue: 'من الأدعية المباركة لفتح مغاليق الفهم' },
+      { cat: 'study', catLabel: 'دعاء عند الصعوبة', text: 'اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا.', virtue: 'يُقال عند استصعاب مسألة أو درس' },
+      { cat: 'tasbih', catLabel: 'الباقيات الصالحات', text: 'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.', virtue: 'من أحب الكلام إلى الله' },
+      { cat: 'tasbih', catLabel: 'التسبيح', text: 'سبحان الله وبحمده، سبحان الله العظيم.', virtue: 'كلمتان خفيفتان على اللسان ثقيلتان في الميزان' },
+      { cat: 'tasbih', catLabel: 'الاستغفار', text: 'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.', virtue: 'سبب للبركة وتفريج الهموم' },
+      { cat: 'morning', catLabel: 'الحوقلة', text: 'لا حول ولا قوة إلا بالله العلي العظيم.', virtue: 'كنز من كنوز الجنة واستعانة بالله' },
+      { cat: 'morning', catLabel: 'الاستعانة', text: 'يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.', virtue: 'من أذكار الصباح والمساء الجامعة' }
+    ];
+
+    // =========================================================================
+    // 50-QUESTION BANK: 5 SECTIONS x 10 QUESTIONS EACH
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- SECTION 1: الأسماء الخمسة (10 questions) ---
+      {
+        id: 1, topic: "1", topicName: "الأسماء الخمسة", lesson: "علامات الإعراب الفرعية",
+        question: "«احترم أخاك الأكبر، ولا ترفع صوتك على أبيك». ما علامة إعراب كلمتَي (أخاك – أبيك) على الترتيب؟",
+        options: ["الألف – الياء", "الفتحة الظاهرة – الكسرة الظاهرة", "الواو – الياء", "الألف – الكسرة المقدرة"],
+        correctIndex: 0,
+        explanation: "تحققت شروط الأسماء الخمسة (مفردة، مكبرة، مضافة لغير ياء المتكلم): «أخاك» مفعول به منصوب بالألف، و«أبيك» مجرور بالياء."
+      },
+      {
+        id: 2, topic: "1", topicName: "الأسماء الخمسة", lesson: "الإضافة إلى ياء المتكلم",
+        question: "«إن أخي ذو علمٍ غزير». ما الإعراب الصحيح لكلمة (أخي)؟",
+        options: ["اسم إن منصوب وعلامة نصبه الفتحة المقدرة", "اسم إن منصوب وعلامة نصبه الياء لأنه من الأسماء الخمسة", "اسم إن منصوب وعلامة نصبه الألف", "مبتدأ مرفوع بالضمة المقدرة"],
+        correctIndex: 0,
+        explanation: "فقدت كلمة «أخي» شرط الإضافة لغير ياء المتكلم؛ لأنها أضيفت إلى ياء المتكلم، فتُعرب بالحركات المقدرة منع من ظهورها اشتغال المحل بحركة المناسبة."
+      },
+      {
+        id: 3, topic: "1", topicName: "الأسماء الخمسة", lesson: "شرط الإفراد والتكبير",
+        question: "أي الجمل الآتية اشتملت على اسم من الأسماء الخمسة معربٍ بالحروف؟",
+        options: ["كان حموها رجلًا كريمًا", "هذان أخوان مخلصان", "حضر الآباءُ اجتماع المدرسة", "أُخيَّك طالبٌ مجتهد"],
+        correctIndex: 0,
+        explanation: "في الجملة الأولى «حموها» مفردة ومكبرة ومضافة لضمير غير ياء المتكلم فتُرفع بالواو. أما «أخوان» فمثنى، و«الآباء» جمع تكسير، و«أُخيَّك» مصغّرة."
+      },
+      {
+        id: 4, topic: "1", topicName: "الأسماء الخمسة", lesson: "إعراب كلمة (فو / فم)",
+        question: "«ينطق فوك بالحق». عند وضع كلمة (فم) مكان (فو) تصير الجملة:",
+        options: ["ينطق فمُك بالحق", "ينطق فاك بالحق", "ينطق فمَك بالحق", "ينطق فوكُ بالحق"],
+        correctIndex: 0,
+        explanation: "يُشترط في «فو» خلوّها من الميم لتُعرب بالحروف؛ فإذا اتصلت بها الميم «فمُك» أُعربت بالحركات الظاهرة (فاعل مرفوع بالضمة)."
+      },
+      {
+        id: 5, topic: "1", topicName: "الأسماء الخمسة", lesson: "شرط كلمة (ذو)",
+        question: "«كن ذا همةٍ عاليةٍ، فالمجدُ حليفُ ذي الإرادة». ما إعراب (ذا – ذي) على الترتيب؟",
+        options: ["خبر كن منصوب بالألف – مضاف إليه مجرور بالياء", "اسم كن منصوب بالألف – نعت مجرور بالياء", "خبر كن منصوب بالفتحة – مضاف إليه مجرور بالكسرة", "مفعول به منصوب بالألف – اسم مجرور بالياء"],
+        correctIndex: 0,
+        explanation: "«ذا» بمعنى صاحب خبر (كن) منصوب بالألف، و«ذي» مضاف إليه بعد (حليف) مجرور بالياء."
+      },
+      {
+        id: 6, topic: "1", topicName: "الأسماء الخمسة", lesson: "التمييز بين الأسماء الخمسة والمثنى",
+        question: "«سلّم على ذي الفضل، واعلم أن أبويك أولى الناس ببرّك». ما علامة إعراب (ذي – أبويك) على الترتيب؟",
+        options: ["الياء (لأنه من الأسماء الخمسة) – الياء (لأنه مثنى)", "الياء – الألف", "الكسرة المقدرة – الياء", "الياء – الفتحة الظاهرة"],
+        correctIndex: 0,
+        explanation: "«ذي» من الأسماء الخمسة مجرور بالياء، أما «أبويك» فمثنى يُنصب بالياء وحُذفت النون للإضافة."
+      },
+      {
+        id: 7, topic: "1", topicName: "الأسماء الخمسة", lesson: "الإعراب عند عدم الإضافة",
+        question: "«هذا أبٌ عطوفٌ، وإن له أخًا بارًّا». ما علامة إعراب (أبٌ – أخًا)؟",
+        options: ["الضمة الظاهرة – الفتحة الظاهرة", "الواو – الألف", "الضمة المقدرة – الألف", "الواو – الفتحة المقدرة"],
+        correctIndex: 0,
+        explanation: "كلاهما لم يُضف لا إلى اسم ظاهر ولا إلى ضمير، ففقدا شرط الإضافة ويُعربان بالحركات الظاهرة."
+      },
+      {
+        id: 8, topic: "1", topicName: "الأسماء الخمسة", lesson: "دخول النواسخ على الأسماء الخمسة",
+        question: "«أبوك ذو خلقٍ كريمٍ». عند إدخال (صار) على الجملة تصير:",
+        options: ["صار أبوك ذا خلقٍ كريمٍ", "صار أباك ذو خلقٍ كريمٍ", "صار أبوك ذي خلقٍ كريمٍ", "صار أبيك ذا خلقٍ كريمٍ"],
+        correctIndex: 0,
+        explanation: "«صار» ترفع الاسم وتنصب الخبر؛ فيبقى «أبوك» مرفوعًا بالواو، ويتحول الخبر «ذو» إلى «ذا» منصوبًا بالألف."
+      },
+      {
+        id: 9, topic: "1", topicName: "الأسماء الخمسة", lesson: "دخول (إن) على الأسماء الخمسة",
+        question: "«لعلَّ ... حريصٌ على مصلحتك». ما الكلمة الصحيحة لملء الفراغ؟",
+        options: ["أخاك", "أخوك", "أخيك", "أخو"],
+        correctIndex: 0,
+        explanation: "«لعل» من أخوات (إن) تنصب اسمها، والأسماء الخمسة تُنصب بالألف فتُكتب «أخاك»."
+      },
+      {
+        id: 10, topic: "1", topicName: "الأسماء الخمسة", lesson: "موضع (ذو) من الإضافة",
+        question: "«لا يصح أن تُضاف (ذو) إلى ضمير، بل تُضاف إلى اسم ظاهر يدل على الجنس». أي الجمل الآتية صحيحة؟",
+        options: ["أنت ذو مروءةٍ", "أنت ذوه", "رأيت ذوك", "مررت بذيهم"],
+        correctIndex: 0,
+        explanation: "تختص «ذو» بمعنى صاحب بأنها لا تُضاف إلا إلى اسم جنس ظاهر غير صفة ولا ضمير، مثل: «ذو مروءةٍ»."
+      },
+
+      // --- SECTION 2: النعت والبدل (10 questions) ---
+      {
+        id: 11, topic: "2", topicName: "النعت والبدل", lesson: "النعت الجملة",
+        question: "«قرأتُ كتابًا أسلوبُه شائقٌ». ما المحل الإعرابي لجملة (أسلوبه شائق)؟",
+        options: ["في محل نصب نعت", "في محل نصب حال", "في محل رفع خبر", "في محل جر نعت"],
+        correctIndex: 0,
+        explanation: "الجمل بعد النكرات صفات؛ وبما أن «كتابًا» نكرة منصوبة، فالجملة الاسمية «أسلوبه شائق» في محل نصب نعت."
+      },
+      {
+        id: 12, topic: "2", topicName: "النعت والبدل", lesson: "النعت المفرد",
+        question: "«للعاملاتِ المخلصاتِ تقديرٌ عظيمٌ». ما علامة إعراب النعت الأول (المخلصات)؟",
+        options: ["الكسرة الظاهرة", "الفتحة الظاهرة", "الضمة الظاهرة", "الياء"],
+        correctIndex: 0,
+        explanation: "المنعوت «العاملاتِ» مجرور بالكسرة، والنعت يتبع المنعوت في الإعراب؛ لذا «المخلصاتِ» نعت مجرور بالكسرة الظاهرة."
+      },
+      {
+        id: 13, topic: "2", topicName: "النعت والبدل", lesson: "تحويل النعت الجملة إلى مفرد",
+        question: "«أبصرتُ طائرًا يغرد فوق الغصن». عند تحويل النعت الجملة إلى نعت مفرد تصير الجملة:",
+        options: ["أبصرتُ طائرًا مغردًا فوق الغصن", "أبصرتُ الطائرَ مغردًا فوق الغصن", "أبصرتُ طائرًا تغريدُه جميل", "أبصرتُ طائرًا في تغريد"],
+        correctIndex: 0,
+        explanation: "يطابق النعت المفرد منعوته في التنكير والنصب فتصبح «طائرًا مغردًا»."
+      },
+      {
+        id: 14, topic: "2", topicName: "النعت والبدل", lesson: "النعت بالاسم الموصول",
+        question: "«كافأتُ الطالبَ الذي اجتهد». ما إعراب الاسم الموصول (الذي)؟",
+        options: ["اسم موصول مبني في محل نصب نعت", "مفعول به ثانٍ منصوب", "بدل مطابق منصوب", "اسم موصول مبني في محل رفع فاعل"],
+        correctIndex: 0,
+        explanation: "الاسم الموصول بعد اسم معرفة واصفًا له يعرب نعتًا، و«الطالبَ» منصوب، فـ«الذي» في محل نصب نعت."
+      },
+      {
+        id: 15, topic: "2", topicName: "النعت والبدل", lesson: "النعت شبه الجملة",
+        question: "«شاهدتُ عصفورًا فوقَ الشجرةِ». ما المحل الإعرابي لشبه الجملة (فوق الشجرة)؟",
+        options: ["في محل نصب نعت", "في محل نصب حال", "في محل رفع خبر", "لا محل له من الإعراب"],
+        correctIndex: 0,
+        explanation: "أشباه الجمل بعد النكرات نعوت؛ و«عصفورًا» نكرة منصوبة، إذن شبه الجملة في محل نصب نعت."
+      },
+      {
+        id: 16, topic: "2", topicName: "النعت والبدل", lesson: "البدل المطابق بعد اسم الإشارة",
+        question: "«تلك الحضارةُ العريقةُ شاهدٌ على عظمة أجدادنا». ما إعراب كلمة (الحضارةُ)؟",
+        options: ["بدل مطابق مرفوع وعلامة رفعه الضمة", "خبر المبتدأ مرفوع", "نعت مرفوع", "مبتدأ ثانٍ مرفوع"],
+        correctIndex: 0,
+        explanation: "المعرّف بـ(أل) المشار إليه بعد اسم الإشارة يعرب بدلًا مطابقًا، و«تلك» في محل رفع مبتدأ، إذن «الحضارةُ» بدل مرفوع."
+      },
+      {
+        id: 17, topic: "2", topicName: "النعت والبدل", lesson: "اسم الإشارة المسبوق بنداء",
+        question: "«يا هذا الطالبُ، اجتهد في دروسك». ما إعراب كلمة (الطالبُ)؟",
+        options: ["نعت مرفوع وعلامة رفعه الضمة", "بدل مطابق مرفوع", "منادى مبني على الضم", "خبر مرفوع"],
+        correctIndex: 0,
+        explanation: "إذا سُبق اسم الإشارة بأداة نداء مثل (يا هذا الطالبُ)، فإن الاسم المعرّف بـ(أل) بعده يُعرب نعتًا مرفوعًا."
+      },
+      {
+        id: 18, topic: "2", topicName: "النعت والبدل", lesson: "بدل البعض والاشتمال",
+        question: "«أعجبتني القصيدةُ فكرتُها، وحفظتُ القصيدةَ نصفَها». ما نوع البدل في (فكرتها – نصفها)؟",
+        options: ["بدل اشتمال – بدل بعض من كل", "بدل بعض من كل – بدل اشتمال", "بدل مطابق – بدل بعض من كل", "كلاهما بدل اشتمال"],
+        correctIndex: 0,
+        explanation: "«فكرتها» معنوي يشتمل عليه المبدل منه فهو بدل اشتمال، أما «نصفها» فجزء حقيقي مادي فهو بدل بعض من كل."
+      },
+      {
+        id: 19, topic: "2", topicName: "النعت والبدل", lesson: "بدل التفصيل",
+        question: "«اتقوا الله في الضعيفين: المرأةِ واليتيمِ». ما إعراب كلمة (المرأةِ)؟",
+        options: ["بدل بعض من كل مجرور وعلامة جره الكسرة", "بدل مطابق مجرور", "مضاف إليه مجرور", "نعت مجرور"],
+        correctIndex: 0,
+        explanation: "في التفصيل بعد الإجمال يُعرب الجزء الأول بدل بعض من كل، و«الضعيفين» مجرور بالياء فتُجر «المرأةِ» بالكسرة."
+      },
+      {
+        id: 20, topic: "2", topicName: "النعت والبدل", lesson: "البدل المطابق بعد اللقب أو الوظيفة",
+        question: "«تولّى الخليفةُ عمرُ بنُ الخطابِ الخلافةَ بعد الصديقِ». ما إعراب كلمة (عمرُ)؟",
+        options: ["بدل مطابق مرفوع وعلامة رفعه الضمة", "نعت مرفوع", "فاعل مرفوع", "مضاف إليه مجرور"],
+        correctIndex: 0,
+        explanation: "العَلَم الواقع بعد اللقب أو الوظيفة (الخليفة عمر) يُعرب بدلًا مطابقًا يتبع المبدل منه في الإعراب."
+      },
+
+      // --- SECTION 3: العطف والتوكيد (10 questions) ---
+      {
+        id: 21, topic: "3", topicName: "العطف والتوكيد", lesson: "معاني حروف العطف",
+        question: "«دخل المعلّمُ فالطلابُ إلى القاعة». ماذا أفاد حرف العطف (الفاء)؟",
+        options: ["الترتيب والتعقيب", "الترتيب والتراخي", "الجمع المطلق دون ترتيب", "الإضراب"],
+        correctIndex: 0,
+        explanation: "تفيد «الفاء» الترتيب والتعقيب المباشر، بخلاف «ثم» التي تفيد الترتيب والتراخي."
+      },
+      {
+        id: 22, topic: "3", topicName: "العطف والتوكيد", lesson: "العطف بـ (لا – لكن)",
+        question: "«لا تصاحبِ الأشرارَ لكنِ الأخيارَ». عند استبدال (لا) العاطفة بـ (لكنْ) مع الحفاظ على المعنى تصير:",
+        options: ["صاحِبِ الأخيارَ لا الأشرارَ", "لا تصاحبِ الأخيارَ لا الأشرارَ", "صاحِبِ الأشرارَ لا الأخيارَ", "ما صاحبتُ الأخيارَ لا الأشرارَ"],
+        correctIndex: 0,
+        explanation: "«لا» العاطفة تُثبت الحكم لما قبلها وتنفيه عما بعدها وتُسبق بإثبات أو أمر: «صاحِبِ الأخيارَ لا الأشرارَ»."
+      },
+      {
+        id: 23, topic: "3", topicName: "العطف والتوكيد", lesson: "العطف بـ (بل)",
+        question: "«ما سافرتُ إلى الإسكندريةِ بلِ القاهرةِ». ما المعنى الذي أفاده حرف العطف (بل) هنا؟",
+        options: ["العدول عن النفي وإثبات الحكم لما بعده (الاستدراك بعد النفي)", "الشك والتخيير", "الجمع المطلق", "التفصيل"],
+        correctIndex: 0,
+        explanation: "إذا سُبقت «بل» بنفي فإنها تقرر النفي عما قبلها وتثبت الحكم لما بعدها."
+      },
+      {
+        id: 24, topic: "3", topicName: "العطف والتوكيد", lesson: "العطف على الجمل",
+        question: "«اجتهدْ في عملك ثم انتظرِ النجاحَ». ما نوع المعطوف هنا؟",
+        options: ["عطف جملة فعلية على جملة فعلية", "عطف اسم على اسم", "عطف شبه جملة على مفرد", "جملة في محل نصب مفعول به"],
+        correctIndex: 0,
+        explanation: "عُطفت الجملة الفعلية «انتظر النجاح» بـ(ثم) على الجملة الفعلية «اجتهد في عملك»."
+      },
+      {
+        id: 25, topic: "3", topicName: "العطف والتوكيد", lesson: "التوكيد اللفظي",
+        question: "«الصبرَ الصبرَ يا أخي عند الشدائد». ما إعراب كلمة (الصبرَ) الثانية؟",
+        options: ["توكيد لفظي منصوب وعلامة نصبه الفتحة", "بدل مطابق منصوب", "نعت منصوب", "مفعول به ثانٍ منصوب"],
+        correctIndex: 0,
+        explanation: "تكرار اللفظ بنفسه يُعرب توكيدًا لفظيًا يتبع المؤكد في الإعراب."
+      },
+      {
+        id: 26, topic: "3", topicName: "العطف والتوكيد", lesson: "شروط التوكيد المعنوي",
+        question: "«كلُّ الطلابِ حاضرون». إذا أردنا جعل كلمة (كل) توكيدًا معنويًا في الجملة تصبح:",
+        options: ["الطلابُ كلُّهم حاضرون", "حضر كلُّ الطلابِ", "الطلابُ كلٌّ حاضرون", "رأيتُ كلَّ الطلابِ"],
+        correctIndex: 0,
+        explanation: "يشترط في التوكيد المعنوي اتصاله بضمير يعود على المؤكد وصحة حذفه: «الطلابُ كلُّهم حاضرون»."
+      },
+      {
+        id: 27, topic: "3", topicName: "العطف والتوكيد", lesson: "إعراب (كلا وكلتا) مع الضمير",
+        question: "«إن الشاعرَين كليهما مبدعان». ما إعراب كلمة (كليهما)؟",
+        options: ["توكيد معنوي منصوب وعلامة نصبه الياء لأنه ملحق بالمثنى", "توكيد معنوي منصوب بالفتحة المقدرة", "مبتدأ ثانٍ مرفوع بالألف", "نعت منصوب بالياء"],
+        correctIndex: 0,
+        explanation: "أُضيفت «كليهما» لضمير وصح حذفها، فهي توكيد معنوي منصوب بالياء لأنه ملحق بالمثنى."
+      },
+      {
+        id: 28, topic: "3", topicName: "العطف والتوكيد", lesson: "الفرق بين التوكيد والمبتدأ الثاني",
+        question: "«الطالبان كلاهما مجتهدٌ». ما إعراب كلمة (كلاهما)؟",
+        options: ["مبتدأ ثانٍ مرفوع وعلامة رفعه الألف", "توكيد معنوي مرفوع بالألف", "خبر المبتدأ مرفوع", "بدل مطابق مرفوع"],
+        correctIndex: 0,
+        explanation: "الخبر «مجتهدٌ» مفرد فلا يصح حذف «كلاهما»، إذن هي مبتدأ ثانٍ مرفوع بالألف."
+      },
+      {
+        id: 29, topic: "3", topicName: "العطف والتوكيد", lesson: "إعراب (كلا وكلتا) بدون ضمير",
+        question: "«كِلا الطالبَين متفوقٌ». ما إعراب كلمة (كلا)؟",
+        options: ["مبتدأ مرفوع وعلامة رفعه الضمة المقدرة", "مبتدأ مرفوع وعلامة رفعه الألف", "توكيد معنوي مرفوع بالألف", "فاعل مرفوع بالضمة المقدرة"],
+        correctIndex: 0,
+        explanation: "إذا أُضيفت (كلا وكلتا) إلى اسم ظاهر دون ضمير، أُعربتا إعراب الاسم المقصور بحركات مقدرة على الألف."
+      },
+      {
+        id: 30, topic: "3", topicName: "العطف والتوكيد", lesson: "توكيد المثنى والجمع بـ (نفس وعين)",
+        question: "«كافأتُ المتفوقَينِ ...». ما التوكيد المعنوي الصحيح لملء الفراغ؟",
+        options: ["أنفسَهما", "نفسَهما", "كلاهما", "أنفسُهما"],
+        correctIndex: 0,
+        explanation: "عند توكيد المثنى والجمع بـ(نفس أو عين) يُجمعان على (أفعُل): أنفس، ويتبع المؤكد المنصوب: «أنفسَهما»."
+      },
+
+      // --- SECTION 4: إعراب الفعل المضارع وتوكيده بالنون (10 questions) ---
+      {
+        id: 31, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "لام الجحود",
+        question: "«ما كان المؤمنُ ليُخلِفَ وعدَه». ما نوع اللام في (ليُخلِفَ) وما إعراب الفعل؟",
+        options: ["لام الجحود – فعل مضارع منصوب بالفتحة الظاهرة", "لام التعليل – فعل مضارع منصوب", "لام الأمر – فعل مضارع مجزوم", "لام القسم – فعل مضارع مبني"],
+        correctIndex: 0,
+        explanation: "سُبقت بكون منفي (ما كان) ووقعت في خبرها، فهي لام الجحود الناصبة للمضارع."
+      },
+      {
+        id: 32, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "فاء السببية",
+        question: "«أخلِصْ في عملك فتفوزَ برضا الله». لماذا نُصب الفعل المضارع (فتفوزَ)؟",
+        options: ["لأنه مسبوق بفاء السببية التي سبقها طلب (أمر)", "لأنه معطوف على فعل مجزوم", "لأنه وقع في جواب الطلب", "لأنه مسبوق بواو المعية"],
+        correctIndex: 0,
+        explanation: "اتصلت الفاء بالمضارع وسُبقت بطلب محض (الأمر)، فتُسمى فاء السببية وتنصب المضارع."
+      },
+      {
+        id: 33, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "جزم المضارع في جواب الطلب",
+        question: "«لا تقتربْ من النارِ تسلَمْ». ما إعراب الفعل (تسلَمْ)؟",
+        options: ["فعل مضارع مجزوم في جواب الطلب وعلامة جزمه السكون", "فعل مضارع مرفوع بالضمة", "فعل مضارع منصوب بالفتحة", "فعل مضارع مبني على السكون"],
+        correctIndex: 0,
+        explanation: "سُبق بطلب (نهي) وترتّب عليه أمر محمود غير مقترن بالفاء، فيُجزم في جواب الطلب."
+      },
+      {
+        id: 34, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "اقتران جواب الشرط بالفاء",
+        question: "«متى تسعَ في الخيرِ فسوف تنالُ الثوابَ». ما سبب اقتران الجواب بالفاء، وما إعراب (تنالُ)؟",
+        options: ["مسبوق بـ(سوف) – فعل مضارع مرفوع بالضمة", "جملة اسمية – فعل مضارع مجزوم", "مسبوق بـ(سوف) – فعل مضارع مجزوم", "جملة طلبية – فعل مضارع منصوب"],
+        correctIndex: 0,
+        explanation: "يقترن جواب الشرط بالفاء إذا بدأ بـ(سوف)، ويرفع المضارع بعدها وتكون الجملة في محل جزم."
+      },
+      {
+        id: 35, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "علامات جزم المضارع",
+        question: "«لم يدعُ المؤمنُ إلى شرٍّ، والمؤمنون لم يقصروا في الخير». ما علامة جزم الفعلين (يدعُ – يقصروا)؟",
+        options: ["حذف حرف العلة – حذف النون", "السكون – حذف النون", "حذف حرف العلة – السكون", "الضمة المقدرة – ثبوت النون"],
+        correctIndex: 0,
+        explanation: "«يدعُ» معتل الآخر يُجزم بحذف حرف العلة، و«يقصروا» من الأفعال الخمسة يُجزم بحذف النون."
+      },
+      {
+        id: 36, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "نصب المضارع بعد (حتى)",
+        question: "«اجتهدْ حتى تحققَ أملَك». ما الشرط الذي حققته (حتى) هنا لتنصب الفعل المضارع؟",
+        options: ["أن يدل الفعل بعدها على الاستقبال", "أن يدل الفعل بعدها على الحال فقط", "أن تُسبق بكون منفي", "أن تدل على الماضي"],
+        correctIndex: 0,
+        explanation: "تنصب «حتى» المضارع بشرط أن يدل زمن الفعل بعدها على الاستقبال (بمعنى إلى أن أو كي)."
+      },
+      {
+        id: 37, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "وجوب توكيد المضارع بالنون",
+        question: "«واللهِ لَيَنتصرنَّ الحقُّ ولو بعد حين». ما حكم توكيد الفعل (ينتصر) بالنون؟",
+        options: ["واجب التوكيد بالنون", "جائز التوكيد بالنون", "ممتنع التوكيد بالنون", "مبني على السكون"],
+        correctIndex: 0,
+        explanation: "وقع جوابًا لقسم، متصلًا بلام القسم، مثبتًا، دالًا على الاستقبال؛ لذا يجب توكيده بالنون."
+      },
+      {
+        id: 38, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "امتناع توكيد المضارع بالنون",
+        question: "«واللهِ لَسوفَ ينجحُ المجتهدُ». لماذا امتنع توكيد الفعل (ينجحُ) بالنون؟",
+        options: ["لوجود فاصل (سوف) بين لام القسم والفعل", "لأن الفعل منفي", "لأن الفعل دلّ على الحال", "لأن الفعل مسبوق بطلب"],
+        correctIndex: 0,
+        explanation: "فُصل بين لام القسم والفعل بـ(سوف) ففقد شرط الاتصال المباشر، وامتنع توكيده."
+      },
+      {
+        id: 39, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "جواز توكيد المضارع بالنون",
+        question: "أي الجمل الآتية يجوز فيها توكيد الفعل المضارع بالنون؟",
+        options: ["هل تتعلمنَّ مهاراتٍ جديدةً؟", "واللهِ لأقولنَّ الصدقَ", "يسعى الطالبُ الآنَ إلى هدفه", "واللهِ لا أتأخرُ عن واجبي"],
+        correctIndex: 0,
+        explanation: "يجوز توكيد المضارع بالنون إذا سُبق بطلب مثل الاستفهام (هل تتعلمنَّ؟)."
+      },
+      {
+        id: 40, topic: "4", topicName: "إعراب المضارع وتوكيده", lesson: "إعراب المضارع المؤكد بالنون",
+        question: "«لا تهملَنَّ واجبَك». ما الإعراب الصحيح للفعل (تهملَنَّ)؟",
+        options: ["فعل مضارع مبني على الفتح في محل جزم", "فعل مضارع مجزوم وعلامة جزمه الفتحة", "فعل مضارع منصوب بالفتحة", "فعل مضارع مرفوع بثبوت النون"],
+        correctIndex: 0,
+        explanation: "المضارع المتصل بنون التوكيد المباشرة يُبنى على الفتح، وبما أنه مسبوق بـ(لا) الناهية الجازمة فيكون مبنيًا على الفتح في محل جزم."
+      },
+
+      // --- SECTION 5: بناء الأفعال والمصادر (10 questions) ---
+      {
+        id: 41, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "بناء الفعل الماضي",
+        question: "«الطلابُ فهموا الدرسَ، والطالباتُ كتبنَ الواجبَ». ما علامة بناء الفعلين (فهموا – كتبنَ) على الترتيب؟",
+        options: ["الضم – السكون", "الفتح – السكون", "الضم – الفتح", "حذف النون – السكون"],
+        correctIndex: 0,
+        explanation: "يُبنى الماضي على الضم إذا اتصلت به واو الجماعة (فهموا)، وعلى السكون إذا اتصلت به نون النسوة (كتبنَ)."
+      },
+      {
+        id: 42, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "بناء الفعل الماضي على السكون",
+        question: "«قرأتُ الكتابَ بتركيزٍ». لماذا بُني الفعل الماضي (قرأتُ) على السكون؟",
+        options: ["لاتصاله بتاء الفاعل المتحركة", "لاتصاله بتاء التأنيث الساكنة", "لاتصاله بنا المفعولين", "لأنه معتل الآخر"],
+        correctIndex: 0,
+        explanation: "يُبنى الفعل الماضي على السكون عند اتصاله بضمائر الرفع المتحركة (تاء الفاعل، نا الفاعلين، نون النسوة)."
+      },
+      {
+        id: 43, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "بناء فعل الأمر",
+        question: "«ادعُ إلى الخيرِ، واعملوا الصالحاتِ». ما علامة بناء فعلي الأمر (ادعُ – اعملوا) على الترتيب؟",
+        options: ["حذف حرف العلة – حذف النون", "الضم – حذف النون", "السكون – الضم", "حذف حرف العلة – السكون"],
+        correctIndex: 0,
+        explanation: "يُبنى فعل الأمر على ما يُجزم به مضارعه: «ادعُ» معتل الآخر يُبنى على حذف حرف العلة، و«اعملوا» متصل بواو الجماعة يُبنى على حذف النون."
+      },
+      {
+        id: 44, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "بناء فعل الأمر المؤكد بالنون",
+        question: "«اصبرَنَّ على طلب العلم». ما علامة بناء فعل الأمر (اصبرَنَّ)؟",
+        options: ["الفتح لاتصاله بنون التوكيد", "السكون", "حذف النون", "حذف حرف العلة"],
+        correctIndex: 0,
+        explanation: "يُبنى فعل الأمر على الفتح إذا اتصلت به نون التوكيد المباشرة."
+      },
+      {
+        id: 45, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "المصادر الرباعية",
+        question: "ما المصدر الصريح الصحيح للأفعال الرباعية الآتية على الترتيب: (أكرمَ – علَّمَ – جاهدَ)؟",
+        options: ["إكرام – تعليم – جهاد", "كرم – علْم – جهد", "تكريم – تعلُّم – اجتهاد", "إكرام – تعلُّم – مجاهدة"],
+        correctIndex: 0,
+        explanation: "أوزان الرباعي القياسية: «أفعل ← إفعال» (إكرام)، «فعَّل ← تفعيل» (تعليم)، «فاعل ← فِعال أو مفاعلة» (جهاد / مجاهدة)."
+      },
+      {
+        id: 46, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "المصادر الخماسية والسداسية",
+        question: "«إنَّ احترامَ الوقتِ واستثمارَه طريقُ التقدمِ». ما نوع المصادر (احترام – استثمار – التقدم) على الترتيب؟",
+        options: ["خماسي – سداسي – خماسي", "رباعي – سداسي – خماسي", "خماسي – خماسي – رباعي", "ثلاثي – سداسي – خماسي"],
+        correctIndex: 0,
+        explanation: "«احترام» من الفعل الخماسي (احترم)، و«استثمار» من السداسي (استثمر)، و«التقدم» من الخماسي (تقدّم)."
+      },
+      {
+        id: 47, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "المصدر المؤول",
+        question: "«يسعدني أن تتفوقَ في دراستك». ما المحل الإعرابي للمصدر المؤول (أن تتفوق)؟",
+        options: ["في محل رفع فاعل", "في محل نصب مفعول به", "في محل رفع مبتدأ", "في محل جر مضاف إليه"],
+        correctIndex: 0,
+        explanation: "التقدير: «يسعدني تفوّقُك»، والياء في «يسعدني» مفعول به، والمصدر المؤول «أن تتفوق» في محل رفع فاعل."
+      },
+      {
+        id: 48, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "المصدر الميمي",
+        question: "في أي جملة وردت كلمة (مَوْعد) مصدرًا ميميًا؟",
+        options: ["كان مَوْعدُ الحرِّ دينًا عليه (بمعنى الوعد)", "المساءُ مَوْعدُ اجتماعِ الأصدقاء", "النادي مَوْعدُ الرياضيين", "غدًا مَوْعدُ الامتحان"],
+        correctIndex: 0,
+        explanation: "المصدر الميمي يصح وضع المصدر الصريح مكانه دون تغيير المعنى (كان وعدُ الحرِّ دينًا عليه)، أما باقي الجمل فتدل على الزمان أو المكان."
+      },
+      {
+        id: 49, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "المصدر الصناعي والاسم المنسوب",
+        question: "«الحريةُ مطلبُ كلِّ إنسانٍ، ولا نرضى بالقراراتِ الفرديةِ». ما نوع كلمتَي (الحرية – الفردية) على الترتيب؟",
+        options: ["مصدر صناعي – اسم منسوب", "كلاهما مصدر صناعي", "اسم منسوب – مصدر صناعي", "كلاهما مصدر صريح"],
+        correctIndex: 0,
+        explanation: "«الحرية» انتهت بياء مشددة وتاء مربوطة ولم تأتِ نعتًا فهي مصدر صناعي، أما «الفردية» فجاءت نعتًا لـ(القرارات) فهي اسم منسوب."
+      },
+      {
+        id: 50, topic: "5", topicName: "بناء الأفعال والمصادر", lesson: "اسم المرة واسم الهيئة",
+        question: "«وقفَ الجنديُّ وَقفةَ الشجعانِ، ودقَّ الجرسُ دقّةً واحدةً». ما نوع (وَقفة – دقّة) على الترتيب؟",
+        options: ["اسم هيئة – اسم مرة", "اسم مرة – اسم هيئة", "كلاهما اسم مرة", "مصدر ميمي – اسم مرة"],
+        correctIndex: 0,
+        explanation: "«وَقفة» على وزن (فِعلة) مضافة لبيان الهيئة فهي اسم هيئة، أما «دقّة» على وزن (فَعلة) ودلت على العدد فهي اسم مرة."
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      screen: 'setup',
+      selectedTopic: 'all',
+      mode: 'practice',
+      questionLimit: 50,
+      timerEnabled: true,
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: new Set(),
+      totalSeconds: 0,
+      remainingSeconds: 0,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      reviewFilter: 'all',
+      darkMode: false,
+      dhikrIndex: 0,
+      dhikrCount: 0,
+      modalCat: 'all',
+      modalCatIndex: 0,
+      athkarView: 'list',
+      toastEnabled: true,
+      toastInterval: null,
+      toastHideTimeout: null,
+      perDhikrCounts: {}
+    };
+
+    const LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const STORAGE_KEY_BEST = 'egy_bac2_nahw50_best_v1';
+    const STORAGE_KEY_THEME = 'egy_bac2_nahw50_theme_v1';
+
+    // =========================================================================
+    // DOM
+    // =========================================================================
+    const setupScreen = document.getElementById('setupScreen');
+    const examScreen = document.getElementById('examScreen');
+    const resultsScreen = document.getElementById('resultsScreen');
+    const athkarQuickBar = document.getElementById('athkarQuickBar');
+    const headerBestScore = document.getElementById('headerBestScore');
+    const bestScoreText = document.getElementById('bestScoreText');
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    const openAthkarBtn = document.getElementById('openAthkarBtn');
+    const athkarModal = document.getElementById('athkarModal');
+    const closeAthkarBtn = document.getElementById('closeAthkarBtn');
+    const bannerDhikrCategory = document.getElementById('bannerDhikrCategory');
+    const bannerDhikrText = document.getElementById('bannerDhikrText');
+    const bannerTasbihBtn = document.getElementById('bannerTasbihBtn');
+    const bannerCounterBadge = document.getElementById('bannerCounterBadge');
+    const bannerNextDhikrBtn = document.getElementById('bannerNextDhikrBtn');
+    const bannerTestToastBtn = document.getElementById('bannerTestToastBtn');
+
+    const athkarToast = document.getElementById('athkarToast');
+    const toastCatBadge = document.getElementById('toastCatBadge');
+    const toastDhikrText = document.getElementById('toastDhikrText');
+    const toastTasbihBtn = document.getElementById('toastTasbihBtn');
+    const toastCounterBadge = document.getElementById('toastCounterBadge');
+    const toastNextBtn = document.getElementById('toastNextBtn');
+    const toastOpenListBtn = document.getElementById('toastOpenListBtn');
+    const closeToastBtn = document.getElementById('closeToastBtn');
+    const toastProgressBar = document.getElementById('toastProgressBar');
+
+    const toastEnabledToggle = document.getElementById('toastEnabledToggle');
+    const modalTriggerToastBtn = document.getElementById('modalTriggerToastBtn');
+    const viewListBtn = document.getElementById('viewListBtn');
+    const viewTasbihBtn = document.getElementById('viewTasbihBtn');
+    const athkarListView = document.getElementById('athkarListView');
+    const athkarTasbihView = document.getElementById('athkarTasbihView');
+
+    const athkarTabs = document.querySelectorAll('.athkar-tab');
+    const modalDhikrText = document.getElementById('modalDhikrText');
+    const modalDhikrVirtue = document.getElementById('modalDhikrVirtue');
+    const modalTasbihTapBtn = document.getElementById('modalTasbihTapBtn');
+    const modalCounterValue = document.getElementById('modalCounterValue');
+    const modalPrevDhikrBtn = document.getElementById('modalPrevDhikrBtn');
+    const modalResetCounterBtn = document.getElementById('modalResetCounterBtn');
+    const modalNextDhikrBtn = document.getElementById('modalNextDhikrBtn');
+
+    const topicCards = document.querySelectorAll('.topic-card');
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const countBtns = document.querySelectorAll('.count-btn');
+    const timerToggle = document.getElementById('timerToggle');
+    const timerToggleKnob = document.getElementById('timerToggleKnob');
+    const startExamBtn = document.getElementById('startExamBtn');
+
+    const examTopicBadge = document.getElementById('examTopicBadge');
+    const examModeBadge = document.getElementById('examModeBadge');
+    const timerBox = document.getElementById('timerBox');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const finishEarlyBtn = document.getElementById('finishEarlyBtn');
+    const progressText = document.getElementById('progressText');
+    const answeredCountText = document.getElementById('answeredCountText');
+    const progressBar = document.getElementById('progressBar');
+    const questionPills = document.getElementById('questionPills');
+    const lessonTag = document.getElementById('lessonTag');
+    const flagBtn = document.getElementById('flagBtn');
+    const flagBtnText = document.getElementById('flagBtnText');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const practiceFeedback = document.getElementById('practiceFeedback');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackExplanation = document.getElementById('feedbackExplanation');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitExamBtn = document.getElementById('submitExamBtn');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmModalText = document.getElementById('confirmModalText');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const confirmFinishBtn = document.getElementById('confirmFinishBtn');
+
+    const gradeBadge = document.getElementById('gradeBadge');
+    const finalPercent = document.getElementById('finalPercent');
+    const scoreSubtitle = document.getElementById('scoreSubtitle');
+    const resCorrect = document.getElementById('resCorrect');
+    const resWrong = document.getElementById('resWrong');
+    const resSkipped = document.getElementById('resSkipped');
+    const resTime = document.getElementById('resTime');
+    const retryWrongBtn = document.getElementById('retryWrongBtn');
+    const retrySameBtn = document.getElementById('retrySameBtn');
+    const backToSetupBtn = document.getElementById('backToSetupBtn');
+    const topicBreakdown = document.getElementById('topicBreakdown');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const reviewList = document.getElementById('reviewList');
+
+    // =========================================================================
+    // THEME (LIGHT / DARK)
+    // =========================================================================
+    function applyTheme(isDark) {
+      state.darkMode = isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+      themeLabel.textContent = isDark ? 'نهاري' : 'ليلي';
+      try {
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(STORAGE_KEY_THEME);
+      } catch (e) {}
+      applyTheme(saved === 'dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(!state.darkMode);
+    });
+
+    // =========================================================================
+    // ATHKAR NOTIFICATIONS & LIST LOGIC
+    // =========================================================================
+    function syncCountersUI() {
+      bannerCounterBadge.textContent = state.dhikrCount;
+      modalCounterValue.textContent = state.dhikrCount;
+      toastCounterBadge.textContent = state.dhikrCount;
+    }
+
+    function renderBannerDhikr() {
+      const item = ATHKAR_LIST[state.dhikrIndex % ATHKAR_LIST.length];
+      bannerDhikrCategory.textContent = item.catLabel;
+      bannerDhikrText.textContent = item.text;
+      syncCountersUI();
+    }
+
+    function showAthkarToast(advance = false) {
+      if (advance) {
+        state.dhikrIndex = (state.dhikrIndex + 1) % ATHKAR_LIST.length;
+      }
+      const item = ATHKAR_LIST[state.dhikrIndex % ATHKAR_LIST.length];
+      toastCatBadge.textContent = `إشعار ذكر • ${item.catLabel}`;
+      toastDhikrText.textContent = item.text;
+      syncCountersUI();
+      athkarToast.classList.remove('hidden');
+
+      // Reset & animate countdown progress bar (12 seconds)
+      toastProgressBar.style.transition = 'none';
+      toastProgressBar.style.width = '100%';
+      void toastProgressBar.offsetWidth;
+      toastProgressBar.style.transition = 'width 12s linear';
+      toastProgressBar.style.width = '0%';
+
+      if (state.toastHideTimeout) clearTimeout(state.toastHideTimeout);
+      state.toastHideTimeout = setTimeout(() => {
+        athkarToast.classList.add('hidden');
+      }, 12000);
+    }
+
+    function startAthkarNotifications() {
+      if (state.toastInterval) clearInterval(state.toastInterval);
+      if (state.toastEnabled) {
+        state.toastInterval = setInterval(() => {
+          showAthkarToast(true);
+        }, 45000);
+      }
+    }
+
+    bannerTasbihBtn.addEventListener('click', () => {
+      state.dhikrCount++;
+      syncCountersUI();
+    });
+
+    bannerNextDhikrBtn.addEventListener('click', () => {
+      state.dhikrIndex = (state.dhikrIndex + 1) % ATHKAR_LIST.length;
+      renderBannerDhikr();
+    });
+
+    bannerTestToastBtn.addEventListener('click', () => {
+      showAthkarToast(true);
+    });
+
+    toastTasbihBtn.addEventListener('click', () => {
+      state.dhikrCount++;
+      syncCountersUI();
+    });
+
+    toastNextBtn.addEventListener('click', () => {
+      showAthkarToast(true);
+    });
+
+    closeToastBtn.addEventListener('click', () => {
+      athkarToast.classList.add('hidden');
+    });
+
+    toastOpenListBtn.addEventListener('click', () => {
+      athkarToast.classList.add('hidden');
+      state.athkarView = 'list';
+      renderModalDhikr();
+      athkarModal.classList.remove('hidden');
+    });
+
+    toastEnabledToggle.addEventListener('click', () => {
+      state.toastEnabled = !state.toastEnabled;
+      toastEnabledToggle.textContent = state.toastEnabled ? 'مفعّلة' : 'متوقفة';
+      toastEnabledToggle.classList.toggle('bg-[#064E3B]', state.toastEnabled);
+      toastEnabledToggle.classList.toggle('bg-slate-400', !state.toastEnabled);
+      startAthkarNotifications();
+    });
+
+    modalTriggerToastBtn.addEventListener('click', () => {
+      showAthkarToast(true);
+    });
+
+    function getModalCategoryItems() {
+      if (state.modalCat === 'all') return ATHKAR_LIST;
+      return ATHKAR_LIST.filter(d => d.cat === state.modalCat);
+    }
+
+    function renderModalDhikr() {
+      const items = getModalCategoryItems();
+      const item = items[state.modalCatIndex % items.length];
+      modalDhikrText.textContent = item.text;
+      modalDhikrVirtue.textContent = item.virtue;
+      syncCountersUI();
+
+      // View toggle styling
+      const isList = state.athkarView === 'list';
+      athkarListView.classList.toggle('hidden', !isList);
+      athkarTasbihView.classList.toggle('hidden', isList);
+      viewListBtn.classList.toggle('bg-[#064E3B]', isList);
+      viewListBtn.classList.toggle('text-white', isList);
+      viewListBtn.classList.toggle('bg-slate-100', !isList);
+      viewListBtn.classList.toggle('dark:bg-slate-800', !isList);
+      viewListBtn.classList.toggle('text-slate-700', !isList);
+      viewListBtn.classList.toggle('dark:text-slate-300', !isList);
+
+      viewTasbihBtn.classList.toggle('bg-[#064E3B]', !isList);
+      viewTasbihBtn.classList.toggle('text-white', !isList);
+      viewTasbihBtn.classList.toggle('bg-slate-100', isList);
+      viewTasbihBtn.classList.toggle('dark:bg-slate-800', isList);
+      viewTasbihBtn.classList.toggle('text-slate-700', isList);
+      viewTasbihBtn.classList.toggle('dark:text-slate-300', isList);
+
+      athkarTabs.forEach(tab => {
+        const active = tab.dataset.cat === state.modalCat;
+        tab.classList.toggle('bg-emerald-100', active);
+        tab.classList.toggle('dark:bg-emerald-900/50', active);
+        tab.classList.toggle('text-[#064E3B]', active);
+        tab.classList.toggle('dark:text-emerald-300', active);
+        tab.classList.toggle('bg-slate-100', !active);
+        tab.classList.toggle('dark:bg-slate-800', !active);
+        tab.classList.toggle('text-slate-700', !active);
+        tab.classList.toggle('dark:text-slate-300', !active);
+      });
+
+      // Render Full List
+      athkarListView.innerHTML = '';
+      items.forEach((entry, idx) => {
+        const key = entry.cat + '_' + entry.text.slice(0, 15);
+        const count = state.perDhikrCounts[key] || 0;
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-emerald-100 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+        const info = document.createElement('div');
+        info.className = 'space-y-1 flex-1';
+        info.innerHTML = `
+          <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/50 text-[#064E3B] dark:text-emerald-300">${entry.catLabel}</span>
+          <p class="text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">${entry.text}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">${entry.virtue}</p>
+        `;
+
+        const tapBtn = document.createElement('button');
+        tapBtn.type = 'button';
+        tapBtn.className = 'px-3.5 py-2 rounded-xl bg-[#064E3B] hover:bg-[#053d2e] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0 flex items-center justify-center gap-2 transition-colors';
+        tapBtn.innerHTML = `<span>تسبيح</span><span class="px-2 py-0.5 rounded-md bg-white/20">${count}</span>`;
+        tapBtn.addEventListener('click', () => {
+          state.perDhikrCounts[key] = (state.perDhikrCounts[key] || 0) + 1;
+          state.dhikrCount++;
+          syncCountersUI();
+          renderModalDhikr();
+        });
+
+        card.appendChild(info);
+        card.appendChild(tapBtn);
+        athkarListView.appendChild(card);
+      });
+    }
+
+    viewListBtn.addEventListener('click', () => {
+      state.athkarView = 'list';
+      renderModalDhikr();
+    });
+
+    viewTasbihBtn.addEventListener('click', () => {
+      state.athkarView = 'tasbih';
+      renderModalDhikr();
+    });
+
+    openAthkarBtn.addEventListener('click', () => {
+      renderModalDhikr();
+      athkarModal.classList.remove('hidden');
+    });
+
+    closeAthkarBtn.addEventListener('click', () => {
+      athkarModal.classList.add('hidden');
+    });
+
+    athkarTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.modalCat = tab.dataset.cat;
+        state.modalCatIndex = 0;
+        renderModalDhikr();
+      });
+    });
+
+    modalTasbihTapBtn.addEventListener('click', () => {
+      state.dhikrCount++;
+      syncCountersUI();
+    });
+
+    modalResetCounterBtn.addEventListener('click', () => {
+      state.dhikrCount = 0;
+      syncCountersUI();
+    });
+
+    modalNextDhikrBtn.addEventListener('click', () => {
+      const items = getModalCategoryItems();
+      state.modalCatIndex = (state.modalCatIndex + 1) % items.length;
+      renderModalDhikr();
+    });
+
+    modalPrevDhikrBtn.addEventListener('click', () => {
+      const items = getModalCategoryItems();
+      state.modalCatIndex = (state.modalCatIndex - 1 + items.length) % items.length;
+      renderModalDhikr();
+    });
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function loadBestScore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_BEST);
+        if (raw) {
+          const val = parseInt(raw, 10);
+          if (!isNaN(val)) {
+            headerBestScore.classList.remove('hidden');
+            bestScoreText.textContent = val + '%';
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveBestScore(pct) {
+      try {
+        const prev = parseInt(localStorage.getItem(STORAGE_KEY_BEST) || '0', 10);
+        if (pct > prev) {
+          localStorage.setItem(STORAGE_KEY_BEST, String(pct));
+          headerBestScore.classList.remove('hidden');
+          bestScoreText.textContent = pct + '%';
+        }
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(Math.max(0, secs) / 60);
+      const s = Math.max(0, secs) % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function switchScreen(name) {
+      state.screen = name;
+      setupScreen.classList.toggle('hidden', name !== 'setup');
+      athkarQuickBar.classList.toggle('hidden', name !== 'setup');
+      examScreen.classList.toggle('hidden', name !== 'exam');
+      resultsScreen.classList.toggle('hidden', name !== 'results');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // SETUP HANDLERS
+    // =========================================================================
+    topicCards.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedTopic = btn.dataset.topic;
+        topicCards.forEach(c => {
+          const active = c.dataset.topic === state.selectedTopic;
+          c.classList.toggle('border-[#064E3B]', active);
+          c.classList.toggle('dark:border-emerald-500', active);
+          c.classList.toggle('bg-emerald-50/70', active);
+          c.classList.toggle('dark:bg-emerald-950/50', active);
+          c.classList.toggle('border-slate-200', !active);
+          c.classList.toggle('dark:border-slate-700', !active);
+          c.classList.toggle('bg-white', !active);
+          c.classList.toggle('dark:bg-slate-800/70', !active);
+        });
+      });
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        modeBtns.forEach(b => {
+          const active = b.dataset.mode === state.mode;
+          b.classList.toggle('border-[#064E3B]', active);
+          b.classList.toggle('dark:border-emerald-500', active);
+          b.classList.toggle('bg-emerald-50/70', active);
+          b.classList.toggle('dark:bg-emerald-950/50', active);
+          b.classList.toggle('border-slate-200', !active);
+          b.classList.toggle('dark:border-slate-700', !active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('dark:bg-slate-800/70', !active);
+        });
+      });
+    });
+
+    countBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.questionLimit = parseInt(btn.dataset.count, 10);
+        countBtns.forEach(b => {
+          const active = parseInt(b.dataset.count, 10) === state.questionLimit;
+          b.classList.toggle('border-2', active);
+          b.classList.toggle('border-[#064E3B]', active);
+          b.classList.toggle('dark:border-emerald-500', active);
+          b.classList.toggle('bg-emerald-50/80', active);
+          b.classList.toggle('dark:bg-emerald-950/60', active);
+          b.classList.toggle('text-[#064E3B]', active);
+          b.classList.toggle('dark:text-emerald-300', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-slate-200', !active);
+          b.classList.toggle('dark:border-slate-700', !active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('dark:bg-slate-800', !active);
+          b.classList.toggle('text-slate-700', !active);
+          b.classList.toggle('dark:text-slate-300', !active);
+        });
+      });
+    });
+
+    timerToggle.addEventListener('click', () => {
+      state.timerEnabled = !state.timerEnabled;
+      timerToggle.setAttribute('aria-checked', String(state.timerEnabled));
+      timerToggle.classList.toggle('bg-[#064E3B]', state.timerEnabled);
+      timerToggle.classList.toggle('dark:bg-emerald-600', state.timerEnabled);
+      timerToggle.classList.toggle('bg-slate-300', !state.timerEnabled);
+      timerToggle.classList.toggle('dark:bg-slate-600', !state.timerEnabled);
+      timerToggleKnob.classList.toggle('-translate-x-6', state.timerEnabled);
+      timerToggleKnob.classList.toggle('-translate-x-1', !state.timerEnabled);
+    });
+
+    startExamBtn.addEventListener('click', () => {
+      const pool = state.selectedTopic === 'all'
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.topic === state.selectedTopic);
+      const shuffled = shuffleArray(pool);
+      const selected = shuffled.slice(0, Math.min(state.questionLimit, shuffled.length));
+      startSession(selected);
+    });
+
+    // =========================================================================
+    // EXAM ENGINE
+    // =========================================================================
+    function startSession(questionsList) {
+      stopTimer();
+      state.activeQuestions = questionsList;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.elapsedSeconds = 0;
+      state.totalSeconds = questionsList.length * 90;
+      state.remainingSeconds = state.totalSeconds;
+
+      const topicLabels = {
+        all: 'اختبار شامل (50 سؤالًا)',
+        '1': 'الأسماء الخمسة',
+        '2': 'النعت والبدل',
+        '3': 'العطف والتوكيد',
+        '4': 'إعراب المضارع وتوكيده',
+        '5': 'بناء الأفعال والمصادر'
+      };
+      examTopicBadge.textContent = topicLabels[state.selectedTopic] || 'تدريب مخصص';
+      examModeBadge.textContent = state.mode === 'practice' ? 'وضع التدريب الفوري' : 'محاكاة الامتحان';
+
+      timerBox.classList.toggle('hidden', !state.timerEnabled);
+      timerBox.classList.remove('bg-rose-100', 'text-rose-700', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+      if (state.timerEnabled) {
+        timerDisplay.textContent = formatTime(state.remainingSeconds);
+        state.timerInterval = setInterval(() => {
+          state.elapsedSeconds++;
+          state.remainingSeconds--;
+          timerDisplay.textContent = formatTime(state.remainingSeconds);
+          if (state.remainingSeconds <= 60) {
+            timerBox.classList.add('bg-rose-100', 'text-rose-700', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+          }
+          if (state.remainingSeconds <= 0) {
+            finishExam();
+          }
+        }, 1000);
+      } else {
+        state.timerInterval = setInterval(() => {
+          state.elapsedSeconds++;
+        }, 1000);
+      }
+
+      switchScreen('exam');
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.answers).length;
+
+      progressText.textContent = `سؤال ${state.currentIndex + 1} من ${total}`;
+      answeredCountText.textContent = `تمت الإجابة: ${answeredCount} / ${total}`;
+      progressBar.style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+
+      // Pills
+      questionPills.innerHTML = '';
+      state.activeQuestions.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.answers[item.id] !== undefined;
+        const isFlagged = state.flagged.has(item.id);
+
+        let cls = 'w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition-all border ';
+        if (isCurrent) {
+          cls += 'bg-[#064E3B] dark:bg-emerald-600 text-white border-[#064E3B] dark:border-emerald-500 ring-2 ring-amber-400';
+        } else if (isFlagged) {
+          cls += 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 border-amber-400';
+        } else if (isAnswered) {
+          cls += 'bg-emerald-50 dark:bg-emerald-950/60 text-[#064E3B] dark:text-emerald-300 border-emerald-300 dark:border-emerald-700';
+        } else {
+          cls += 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700';
+        }
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderExamQuestion();
+        });
+        questionPills.appendChild(btn);
+      });
+
+      lessonTag.textContent = `${q.topicName} • ${q.lesson}`;
+      questionText.textContent = q.question;
+
+      const flagged = state.flagged.has(q.id);
+      flagBtn.classList.toggle('bg-amber-100', flagged);
+      flagBtn.classList.toggle('dark:bg-amber-900/40', flagged);
+      flagBtn.classList.toggle('border-amber-400', flagged);
+      flagBtn.classList.toggle('text-amber-800', flagged);
+      flagBtn.classList.toggle('dark:text-amber-300', flagged);
+      flagBtnText.textContent = flagged ? 'مُعلّم للمراجعة' : 'تعليم للمراجعة';
+
+      const chosen = state.answers[q.id];
+      const lockedInPractice = state.mode === 'practice' && chosen !== undefined;
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = lockedInPractice;
+
+        let cls = 'option-btn w-full text-right p-4 rounded-xl border-2 flex items-start gap-3 ';
+        if (lockedInPractice) {
+          if (idx === q.correctIndex) {
+            cls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-100';
+          } else if (idx === chosen && chosen !== q.correctIndex) {
+            cls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
+          } else {
+            cls += 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 opacity-75';
+          }
+        } else if (chosen === idx) {
+          cls += 'border-[#064E3B] dark:border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/50 text-slate-900 dark:text-white shadow-xs';
+        } else {
+          cls += 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-emerald-400 hover:bg-emerald-50/30 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100';
+        }
+        btn.className = cls;
+
+        const badge = document.createElement('span');
+        badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ' +
+          (lockedInPractice && idx === q.correctIndex
+            ? 'bg-emerald-600 text-white'
+            : lockedInPractice && idx === chosen && chosen !== q.correctIndex
+              ? 'bg-rose-600 text-white'
+              : chosen === idx
+                ? 'bg-[#064E3B] dark:bg-emerald-600 text-white'
+                : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200');
+        badge.textContent = LETTERS[idx];
+
+        const span = document.createElement('span');
+        span.className = 'text-sm sm:text-base font-semibold leading-relaxed';
+        span.textContent = optText;
+
+        btn.appendChild(badge);
+        btn.appendChild(span);
+        btn.addEventListener('click', () => {
+          state.answers[q.id] = idx;
+          renderExamQuestion();
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      if (lockedInPractice) {
+        const isCorrect = chosen === q.correctIndex;
+        practiceFeedback.classList.remove(
+          'hidden',
+          'bg-emerald-50', 'dark:bg-emerald-950/50', 'border-emerald-200', 'dark:border-emerald-800', 'text-emerald-900', 'dark:text-emerald-200',
+          'bg-rose-50', 'dark:bg-rose-950/50', 'border-rose-200', 'dark:border-rose-800', 'text-rose-900', 'dark:text-rose-200'
+        );
+        if (isCorrect) {
+          practiceFeedback.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'border-emerald-200', 'dark:border-emerald-800', 'text-emerald-900', 'dark:text-emerald-200');
+          feedbackTitle.textContent = 'إجابة صحيحة! أحسنت';
+        } else {
+          practiceFeedback.classList.add('bg-rose-50', 'dark:bg-rose-950/50', 'border-rose-200', 'dark:border-rose-800', 'text-rose-900', 'dark:text-rose-200');
+          feedbackTitle.textContent = `إجابة غير صحيحة — الصواب هو (${LETTERS[q.correctIndex]})`;
+        }
+        feedbackExplanation.textContent = q.explanation;
+      } else {
+        practiceFeedback.classList.add('hidden');
+      }
+
+      prevBtn.disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      nextBtn.classList.toggle('hidden', isLast);
+      submitExamBtn.classList.toggle('hidden', !isLast);
+    }
+
+    flagBtn.addEventListener('click', () => {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.flagged.has(q.id)) {
+        state.flagged.delete(q.id);
+      } else {
+        state.flagged.add(q.id);
+      }
+      renderExamQuestion();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderExamQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex++;
+        renderExamQuestion();
+      }
+    });
+
+    function openConfirmModal() {
+      const unanswered = state.activeQuestions.length - Object.keys(state.answers).length;
+      if (unanswered > 0) {
+        confirmModalText.textContent = `لا يزال لديك ${unanswered} سؤالًا بدون إجابة من إجمالي ${state.activeQuestions.length} سؤالًا. هل تريد تسليم الاختبار وعرض النتيجة الآن؟`;
+      } else {
+        confirmModalText.textContent = 'لقد أجبت عن جميع الأسئلة. هل تريد تسليم الاختبار وعرض النتيجة النهائية؟';
+      }
+      confirmModal.classList.remove('hidden');
+    }
+
+    finishEarlyBtn.addEventListener('click', openConfirmModal);
+    submitExamBtn.addEventListener('click', openConfirmModal);
+    cancelModalBtn.addEventListener('click', () => confirmModal.classList.add('hidden'));
+    confirmFinishBtn.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      finishExam();
+    });
+
+    // =========================================================================
+    // RESULTS
+    // =========================================================================
+    function finishExam() {
+      stopTimer();
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      const topicStats = {};
+
+      state.activeQuestions.forEach(q => {
+        if (!topicStats[q.topic]) {
+          topicStats[q.topic] = { name: q.topicName, total: 0, correct: 0 };
+        }
+        topicStats[q.topic].total++;
+
+        const ans = state.answers[q.id];
+        if (ans === undefined) {
+          skipped++;
+        } else if (ans === q.correctIndex) {
+          correct++;
+          topicStats[q.topic].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = state.activeQuestions.length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      saveBestScore(pct);
+
+      finalPercent.textContent = pct + '%';
+      scoreSubtitle.textContent = `حصلت على ${correct} من ${total} درجة`;
+      resCorrect.textContent = correct;
+      resWrong.textContent = wrong;
+      resSkipped.textContent = skipped;
+      resTime.textContent = formatTime(state.elapsedSeconds);
+
+      gradeBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 ';
+      if (pct >= 85) {
+        gradeBadge.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-900/50', 'dark:text-emerald-300');
+        gradeBadge.textContent = 'تقدير: ممتاز 🌟';
+      } else if (pct >= 70) {
+        gradeBadge.classList.add('bg-teal-100', 'text-teal-800', 'dark:bg-teal-900/50', 'dark:text-teal-300');
+        gradeBadge.textContent = 'تقدير: جيد جدًا';
+      } else if (pct >= 50) {
+        gradeBadge.classList.add('bg-amber-100', 'text-amber-800', 'dark:bg-amber-900/50', 'dark:text-amber-300');
+        gradeBadge.textContent = 'تقدير: مقبول — يحتاج تدريبًا إضافيًا';
+      } else {
+        gradeBadge.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-900/50', 'dark:text-rose-300');
+        gradeBadge.textContent = 'يحتاج مراجعة شاملة للقواعد';
+      }
+
+      const wrongOrSkipped = state.activeQuestions.filter(q => state.answers[q.id] !== q.correctIndex);
+      retryWrongBtn.classList.toggle('hidden', wrongOrSkipped.length === 0);
+
+      topicBreakdown.innerHTML = '';
+      Object.keys(topicStats).sort().forEach(tKey => {
+        const t = topicStats[tKey];
+        const tPct = Math.round((t.correct / t.total) * 100);
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">
+            <span>${t.name}</span>
+            <span class="text-[#064E3B] dark:text-emerald-400">${t.correct} / ${t.total} (${tPct}%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500 ${tPct >= 70 ? 'bg-emerald-500' : tPct >= 50 ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${tPct}%"></div>
+          </div>
+        `;
+        topicBreakdown.appendChild(row);
+      });
+
+      state.reviewFilter = 'all';
+      updateFilterButtons();
+      renderReviewList();
+      switchScreen('results');
+    }
+
+    function updateFilterButtons() {
+      filterBtns.forEach(btn => {
+        const active = btn.dataset.filter === state.reviewFilter;
+        btn.classList.toggle('bg-[#064E3B]', active);
+        btn.classList.toggle('dark:bg-emerald-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-slate-100', !active);
+        btn.classList.toggle('dark:bg-slate-800', !active);
+        btn.classList.toggle('text-slate-700', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.filter;
+        updateFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    function renderReviewList() {
+      reviewList.innerHTML = '';
+      const filtered = state.activeQuestions.filter(q => {
+        if (state.reviewFilter === 'wrong') {
+          return state.answers[q.id] !== q.correctIndex;
+        }
+        if (state.reviewFilter === 'flagged') {
+          return state.flagged.has(q.id);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        reviewList.innerHTML = '<div class="text-center py-8 text-sm font-semibold text-slate-500 dark:text-slate-400">لا توجد أسئلة مطابقة للتصفية الحالية.</div>';
+        return;
+      }
+
+      filtered.forEach((q, idx) => {
+        const ans = state.answers[q.id];
+        const isCorrect = ans === q.correctIndex;
+        const isSkipped = ans === undefined;
+
+        const card = document.createElement('div');
+        card.className = 'p-4 sm:p-5 rounded-xl border ' +
+          (isCorrect
+            ? 'border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30'
+            : isSkipped
+              ? 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50'
+              : 'border-rose-200 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30');
+
+        const statusBadge = isCorrect
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">صحيحة</span>'
+          : isSkipped
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">بدون إجابة</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300">خاطئة</span>';
+
+        const userChoiceText = isSkipped ? 'لم تُجب عن هذا السؤال' : `${LETTERS[ans]}) ${q.options[ans]}`;
+        const correctChoiceText = `${LETTERS[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${q.topicName} • ${q.lesson}</span>
+            ${statusBadge}
+          </div>
+          <p class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base mb-3">${idx + 1}. ${q.question}</p>
+          <div class="space-y-1.5 text-xs sm:text-sm">
+            <div class="${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'} font-bold">إجابتك: ${userChoiceText}</div>
+            ${!isCorrect ? `<div class="text-emerald-800 dark:text-emerald-300 font-bold">الإجابة الصحيحة: ${correctChoiceText}</div>` : ''}
+          </div>
+          <div class="mt-3 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <span class="font-extrabold text-[#064E3B] dark:text-emerald-400">القاعدة النحوية: </span>${q.explanation}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    retryWrongBtn.addEventListener('click', () => {
+      const missed = state.activeQuestions.filter(q => state.answers[q.id] !== q.correctIndex);
+      if (missed.length > 0) {
+        startSession(shuffleArray(missed));
+      }
+    });
+
+    retrySameBtn.addEventListener('click', () => {
+      startSession(shuffleArray(state.activeQuestions));
+    });
+
+    backToSetupBtn.addEventListener('click', () => {
+      stopTimer();
+      switchScreen('setup');
+    });
+
+    // Init
+    initTheme();
+    renderBannerDhikr();
+    loadBestScore();
+    startAthkarNotifications();
+    setTimeout(() => showAthkarToast(false), 1200);
+  </script>
+</body>
+</html>
